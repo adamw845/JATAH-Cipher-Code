@@ -7,7 +7,16 @@ choice=int(input("1 for decoding, 2 for encoding, 3 for analysis: "))
 
 #decode
 if choice == 1:
-  alpha = [["A","B","C","D","E"],["F","G","H","I","K"],["L","M","N","O","P"],["Q","R","S","T","U"],["V","W","X","Y","Z"]]
+  key = list(input("first key: ").upper())#take the first key and convert it to a list which will go at the start of the ciphersquare
+  alpha = []#
+  alphabet = list('ABCEDFGHIKLMNOPQRSTUVWXYZ')
+  for x in key:
+      if x not in alpha:
+          alpha.append(x)
+  for letter in alphabet:
+      if letter not in alpha:
+          alpha.append(letter)
+  
   
   #making the empty list
   outlist=[]
