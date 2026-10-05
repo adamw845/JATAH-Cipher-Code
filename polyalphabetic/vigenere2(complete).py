@@ -1,4 +1,4 @@
-#ultimate vigenere decryptor
+#ultimate vigenere decryptor - jamie
 
 #credits to jake for this bit, except he thinks i made it idk
 def findIndex(cyph):
