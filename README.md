@@ -1,3 +1,1 @@
-this is in fact code.
-the vignererer is mine.
-there is no copyright, but if there was it would belong to Jake.
+This is the code that we used in the 2024,25,26 National Cipher Challenges.
