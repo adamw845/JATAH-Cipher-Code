@@ -1,49 +1,72 @@
-def index_2d(mylist, v):
-    for i, x in enumerate(mylist):
-        if v in x:
-            return i+1, x.index(v)+1
+while True:
+    def index_2d(mylist, v):
+        for i, x in enumerate(mylist):
+            if v in x:
+                return i+1, x.index(v)+1
 
-ciphertext=input("ctext: ")
-ciphertext = "".join(filter(str.isalnum, ciphertext))
-plaintext=""
-square = [
-    ["P", "R", "I", "S", "M"],
-    ["A", "B", "C", "D", "E"],
-    ["F", "G", "H", "K", "L"],
-    ["N", "O", "Q", "T", "U"],
-    ["V", "W", "X", "Y", "Z"],
-]
-for pairbuild in ciphertext:
-    xcoord, ycoord=index_2d(square,pairbuild)
-    plaintext = plaintext + str(xcoord) + str(ycoord)
-#print(plaintext)
+    ciphertext="CEIQFSFCZBHPEKMQSLNDKIEKAWLAQTGKNFXIHKQZTHWRRSKCYPBPKEURSFINFHSCTHRHRIKDEWHNLUWHCBYLEHWLBTOCUMNHMLUDQCSULDNNUVNHRUFSCTZYHBHRGNBRTKSESAEDROWHEQGKNCDRUZHNTOYSETATHRWRREDGGNHOODCDSETEEQQKKRNMMRESETECLRMREBBHOMWSRISAMELBMKURETQSRRNODRARELLHTKTRACNQCIEXTETBISCRNHMOSCTECFWNCTRHELQAIKHZHCKSBAHQNMSCTEHFIGDQTNDUNFHTCMSENASKDMWNINKLRFCGMOHSETENCGETABOHREAAGVSHMFXTONOEXBCDESEEEECHIMGMECYEDRRWKSEDAESDTEYHQHRNERGNMCRDLHAEATASATEWMLKNMATINNNNPYSKEEBEWBLRFSRCYRRCNSMATIKSBAHFNASDNARSRNXCKYRWDKANWGIDDNSEEARNLOWHFCQMFSCTZYHBHRGNSRTYHNCQEDAMUHLHMMHCTNYRDSEYETXRRWCNEFDRIKLYATTPTHECSAVKRNIKPURSKYHWRERNNMCRDLHAEATATBKZZRSISYDHNYRCQGNNHRDRSVSRNEHLCTRHGRMKBENORFHERIIWEVSSATEWMISNWARQERCMTKSISTZTIHKQIKDMWKNHTRRINILULCLLTINKLRFAAMMDDNTUSNOLUTGSUYHBHRGNRCRQDIHDQSDTELCHMTXBSCTAUNMFWCVISWANGNRALNLMNTINDBTONUKLUNREHQRRIKCYMTNHURIOKSCEDVQTKAPTSKSAEAWWGRMRENSUARQERSCEEALRERPNIUDTHARUHTBDUACBRTKSESAEDRUWKFRVSQEWYESIRFXSHHTQMPDDMAEGDUMCDQCZNCETONSFEEZNMFWDFDAMFLEORRENSRRCRTWGSFTETLMDLCLRMRCHBMKTTTNFDLRNTHSHMUIFVXRNLOWHFDAMACDSPZTKHRYSATEHBTLKSFNZUWDRATSCBBXEHSFYEBDFATSEYATNDUWZLHCKTLNZZENTFWNLXRYZBKTGEQSKUBLICSQCLRMRANBNKCCDQALRTRMHRCTRKLLSDDEBQTKEFQCNKWHWCLNNROMFEWKERQCOEUEDPRDNTGBMSCBEDTTRBLXEMEKOFMHERSRVHLNNSANERRCSARAWEERASTSSGCZUNSFEENAODNEVAETDDLASQISSSLEKNRCAEATRCRLIATTPTHRLRTINKLRFAAMMDSNRZLNEZAHTNLFWBLXETDTASITUWUHETNEHSRMLCTNMOSAPSLBMKUREBGTGNCCQCNNFYUNSFEEKMEXNSFYERNLUWKQBNHCFDAMAEKDUMTGEOTHSFYEBKRGEEGUFTHLHRTTNKURCYTSRCBBXEDAVSHKCUSRXEHERESEEEVNTPCOCPEKRSMWYSDTELCGETVSLTDYHWLTKCKKIUDSRNYHBLQDBBNYGNHWRBEGEHORENSOLSMTDKDNMUSNOLUBHGFDSAMEDKTGEUSDTELCNTTNQMHORCNTZWSAMFHBINSLTQMNHIFCAMKQQYNQLSXETEUENHUHMFQCZDSBAOANXYHERFWNRMRENSRESTNWEKMFYHVKTHCTBKZIRFXSSFMETCNTMTKGOPNCRQYRCBBXEMQAYOSCYESTENAFBWRCITBISCIQDSKEHERRAEATAMWSRISCEEALRTRMHXCTTCCTNNKEOMUTLOSOQTOMRFXTRZLHWHBCEEAEEKIUZDMNSUNHMRRNXFRERDWQTKAPTSKTAENFHTCMSFYERECNEOIGDQOLMIMDKTGEREATEKKAPTWCAVEHNLPWHKHPXXTUHNCHWUQRATFNTEHDRTYRDRBBEFVATUNXFQDODNOKZCWSHTVTSCMEXBNRUYVSHNFTTPRXGKMNITGNOHFFBMDRALSSTHSHLRNEZDANQPYSCNETGHANTTXRHWNKIHZSCSEIHADSTSLEWQWSATELGPUWCKEFREHEESSHTWRDAQSKHBLLDVSLKDHAHIURSHTVKGUYPQFEOEWMCIUNMOFFHSFYERLWTMLKQTYGKLNLCTNYURDWRVESEEERMRSKGEOTRIHIQRRPDSANCTTNNAPTCXQTZWHEUYKNMPAWIEWAHQTCNTNNEUGXATEKRDLRYLHMTKKSEMAQYETTCGGCNHBGPZIQDTTNDEQSTBDSYHLYGRMHSRHFHGEMEHSRMPRNRQMTDNAQKEOQRRSLSCRNLCTRDUNNLTQRFLYIRCPNKFQAPDDHSSTYAPNCUSAUEKTMAXTYKHFQMQGYHFDAMARPLHRKHFXSEPQTTHQRSKQHDNESMMDGTIFKTTLKGQDVQRNKTRZTHTLSSLHPTKDKSYYRDKTFVCHHMTFDQQTHMRSNQTNNTAOTKCMEUTBIHDQPRMSRANOOVNSLTZTAPQCSMEDGQCDKQHHTGTLDQLNGEOQRAEMQSEXLHDLSCTERMRSKQBTHEBEKTRDMNSRIKDSZSLIYQHZFNAIIHKQFFVARMNKRRNAPNXETCUERHIMKAGAQAARKKTTHYRRMAKEHGAPYSTHSHLRNEZDCHCMLQNMNSLINSFLSOTZSEMASHWHBTSNEPQHCHQOEHFRTVCGKTCDCQBIXSTZTALND"
+    ciphertext = "".join(filter(str.isalnum, ciphertext))
+    plaintext=""
+    key=list(input("key: "))
+    uppercase_alphabet = list(''.join(chr(i) for i in range(ord('A'), ord('Z') + 1)))
+    uppercase_alphabet.pop(9)
+    for temp in key:
+        uppercase_alphabet.pop(uppercase_alphabet.index(temp))
+    for z in range(len(uppercase_alphabet)):
+        key.append(uppercase_alphabet.pop(0))
 
-cutlen=int(len(plaintext)/2)
-firsthalf=plaintext[0:cutlen]
-secondhalf=plaintext[cutlen:len(plaintext)]
-#print(firsthalf,secondhalf)
-firsthalf=list(firsthalf)
-secondhalf=list(secondhalf)
-ciphertext=""
-for joinloop in range(cutlen):
-    ciphertext+=(firsthalf.pop(0))
-    ciphertext+=(secondhalf.pop(0))
-#print(ciphertext)
-plaintext=""
-OrPos = 0
-NewPos = 2  # the block size
-while OrPos < len(ciphertext):
-    Temp = " "
-    ciphertext = "".join((ciphertext[:NewPos], Temp, ciphertext[NewPos:]))
-    OrPos = OrPos + 3  # one more than the block size
-    NewPos = NewPos + 3  # one more than the block size
-ciphertext = ciphertext.split(" ")
-for pair in ciphertext:
-    try:
-        row = int(pair[0]) - 1
-        column = int(pair[1]) - 1
-        plaintext += square[row][column]
-    except:
-        break
+    square=[]
+    for a in range(5):
+        square.append([])
+        for b in range(5):
+            square[-1].append(key.pop(0))
 
-print(plaintext)
+    for pairbuild in ciphertext:
+        xcoord, ycoord=index_2d(square,pairbuild)
+        plaintext = plaintext + str(xcoord) + str(ycoord)
+    #print(plaintext)
+
+    blocklen=int(input("block length: "))
+    if len(plaintext)%blocklen!=0:
+        print("invalid length - not a multiple")
+    else:
+        plaintext=list(plaintext)
+        ciphertext=""
+        for t in range(int(len(plaintext)/blocklen)):
+            block1=""
+            block2=""
+            for r in range(blocklen//2):
+                block1+=plaintext.pop(0)
+                block2+=plaintext.pop(0)
+            ciphertext=ciphertext+block1+block2
+        #print(ciphertext)
+        key=list(input("key: "))
+        uppercase_alphabet = list(''.join(chr(i) for i in range(ord('A'), ord('Z') + 1)))
+        uppercase_alphabet.pop(9)
+        for temp in key:
+            uppercase_alphabet.pop(uppercase_alphabet.index(temp))
+        for z in range(len(uppercase_alphabet)):
+            key.append(uppercase_alphabet.pop(0))
+        square=[]
+        for a in range(5):
+            square.append([])
+            for b in range(5):
+                square[-1].append(key.pop(0))
+        plaintext=""
+        OrPos = 0
+        NewPos = 2  # the block size
+        while OrPos < len(ciphertext):
+            Temp = " "
+            ciphertext = "".join((ciphertext[:NewPos], Temp, ciphertext[NewPos:]))
+            OrPos = OrPos + 3  # one more than the block size
+            NewPos = NewPos + 3  # one more than the block size
+        ciphertext = ciphertext.split(" ")
+        for pair in ciphertext:
+            try:
+                row = int(pair[0]) - 1
+                column = int(pair[1]) - 1
+                plaintext += square[row][column]
+            except:
+                break
+
+        print(plaintext)
